@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Professional Portfolio Design System - Modern Developer Theme */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    /* Core Background & Text */
+    --background: 0 0% 100%;
+    --foreground: 217 19% 18%;
+    
+    /* Cards & Surface */
+    --card: 0 0% 100%;
+    --card-foreground: 217 19% 18%;
+    --surface: 210 20% 99%;
+    
+    /* Professional Color Palette */
+    --charcoal: 217 19% 18%;
+    --slate: 215 16% 47%;
+    --light-gray: 210 20% 96%;
+    --tech-blue: 221 83% 53%;
+    --tech-blue-dark: 221 83% 43%;
+    
+    /* Semantic Colors */
+    --primary: 217 19% 18%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 217 19% 28%;
+    
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 217 19% 18%;
+    --secondary-hover: 210 20% 92%;
+    
+    --accent: 221 83% 53%;
+    --accent-foreground: 0 0% 100%;
+    --accent-hover: 221 83% 43%;
+    
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 16% 47%;
+    
+    /* Interactive Elements */
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 221 83% 53%;
+    
+    /* Shadows & Effects */
+    --shadow-soft: 0 1px 3px 0 hsl(0 0% 0% / 0.1);
+    --shadow-medium: 0 4px 6px -1px hsl(0 0% 0% / 0.1);
+    --shadow-large: 0 10px 15px -3px hsl(0 0% 0% / 0.1);
+    --shadow-glow: 0 0 0 1px hsl(var(--accent) / 0.05);
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--charcoal)), hsl(217 19% 25%));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(210 20% 99%));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--tech-blue-dark)));
+    
+    /* Animations */
+    --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --radius: 0.75rem;
+    
+    /* Portfolio Specific */
+    --hero-height: 100vh;
+    --section-padding: 6rem;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 217 19% 18%;
+    --foreground: 0 0% 100%;
+    --card: 217 19% 22%;
+    --card-foreground: 0 0% 100%;
+    --surface: 217 19% 20%;
+    --primary: 0 0% 100%;
+    --primary-foreground: 217 19% 18%;
+    --secondary: 217 19% 25%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 217 19% 25%;
+    --muted-foreground: 215 16% 65%;
+    --border: 217 19% 30%;
+    --ring: 221 83% 53%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Typography Styles */
+  .text-hero {
+    @apply text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight;
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .text-section-title {
+    @apply text-3xl md:text-4xl font-bold text-charcoal mb-4;
+  }
+  
+  .text-card-title {
+    @apply text-xl font-semibold text-charcoal mb-2;
+  }
+  
+  .text-body {
+    @apply text-slate leading-relaxed;
+  }
+  
+  /* Layout Components */
+  .section-container {
+    @apply max-w-7xl mx-auto px-6 py-16 md:py-24;
+  }
+  
+  .card-professional {
+    @apply bg-white rounded-xl p-6 transition-all duration-300 border;
+    border-color: hsl(var(--light-gray) / 0.5);
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-medium);
+  }
+  
+  .card-professional:hover {
+    box-shadow: var(--shadow-large);
+  }
+  
+  /* Button Variants */
+  .btn-primary {
+    @apply px-8 py-4 rounded-lg font-semibold transition-all duration-300;
+    background-color: hsl(var(--charcoal));
+    color: hsl(var(--primary-foreground));
+    box-shadow: var(--shadow-medium);
+  }
+  
+  .btn-primary:hover {
+    background-color: hsl(var(--primary-hover));
+    box-shadow: var(--shadow-large);
+  }
+  
+  .btn-secondary {
+    @apply px-8 py-4 rounded-lg font-semibold border transition-all duration-300;
+    background-color: white;
+    color: hsl(var(--charcoal));
+    border-color: hsl(var(--light-gray));
+  }
+  
+  .btn-secondary:hover {
+    background-color: hsl(var(--secondary-hover));
+  }
+  
+  .btn-accent {
+    @apply px-8 py-4 rounded-lg font-semibold transition-all duration-300;
+    background: var(--gradient-accent);
+    color: white;
+    box-shadow: var(--shadow-medium);
+  }
+  
+  .btn-accent:hover {
+    background-color: hsl(var(--accent-hover));
+    box-shadow: var(--shadow-large);
+  }
+  
+  /* Utility Classes */
+  .text-charcoal { @apply text-[hsl(var(--charcoal))]; }
+  .text-slate { @apply text-[hsl(var(--slate))]; }
+  .bg-charcoal { @apply bg-[hsl(var(--charcoal))]; }
+  .bg-surface { @apply bg-[hsl(var(--surface))]; }
+  .bg-light-gray { @apply bg-[hsl(var(--light-gray))]; }
+  .border-light-gray { @apply border-[hsl(var(--light-gray))]; }
+}
+
