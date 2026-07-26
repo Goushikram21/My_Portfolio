@@ -36,7 +36,9 @@
     --accent: 221 83% 53%;
     --accent-foreground: 0 0% 100%;
     --accent-hover: 221 83% 43%;
-    
+    --accent-2: 262 83% 58%;
+    --accent-3: 191 91% 45%;
+
     --muted: 210 20% 96%;
     --muted-foreground: 215 16% 47%;
     
@@ -52,9 +54,10 @@
     --shadow-glow: 0 0 0 1px hsl(var(--accent) / 0.05);
     
     /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(var(--charcoal)), hsl(217 19% 25%));
+    --gradient-hero: linear-gradient(115deg, hsl(var(--accent)) 0%, hsl(var(--accent-2)) 55%, hsl(var(--accent-3)) 100%);
     --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(210 20% 99%));
-    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--tech-blue-dark)));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--accent-2)));
+    --shadow-accent-glow: 0 8px 24px -6px hsl(var(--accent) / 0.35);
     
     /* Animations */
     --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
@@ -96,6 +99,8 @@
     --muted-foreground: 215 16% 65%;
     --border: 217 19% 30%;
     --ring: 221 83% 53%;
+
+    --gradient-hero: linear-gradient(115deg, hsl(0 0% 100%) 0%, hsl(var(--accent-3)) 55%, hsl(var(--accent-2)) 100%);
   }
 }
 
@@ -107,6 +112,30 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    position: relative;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(46rem 30rem at 8% 0%, hsl(var(--accent) / 0.22), transparent 60%),
+      radial-gradient(38rem 30rem at 92% 10%, hsl(var(--accent-2) / 0.20), transparent 60%),
+      radial-gradient(34rem 28rem at 15% 55%, hsl(var(--accent-3) / 0.16), transparent 60%),
+      radial-gradient(50rem 34rem at 85% 100%, hsl(var(--accent-2) / 0.16), transparent 60%),
+      radial-gradient(46rem 30rem at 40% 100%, hsl(var(--accent) / 0.14), transparent 60%);
+  }
+
+  .dark body::before {
+    background-image:
+      radial-gradient(46rem 30rem at 8% 0%, hsl(var(--accent) / 0.09), transparent 60%),
+      radial-gradient(38rem 30rem at 92% 10%, hsl(var(--accent-2) / 0.08), transparent 60%),
+      radial-gradient(34rem 28rem at 15% 55%, hsl(var(--accent-3) / 0.06), transparent 60%),
+      radial-gradient(50rem 34rem at 85% 100%, hsl(var(--accent-2) / 0.07), transparent 60%),
+      radial-gradient(46rem 30rem at 40% 100%, hsl(var(--accent) / 0.06), transparent 60%);
   }
 
   html {
@@ -117,7 +146,7 @@
 @layer components {
   /* Typography Styles */
   .text-hero {
-    @apply text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight;
+    @apply text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight;
     background: var(--gradient-hero);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -125,55 +154,76 @@
   }
   
   .text-section-title {
-    @apply text-3xl md:text-4xl font-bold text-charcoal mb-4;
+    @apply text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-3 md:mb-4;
   }
-  
+
   .text-card-title {
-    @apply text-xl font-semibold text-charcoal mb-2;
+    @apply text-lg sm:text-xl font-semibold text-foreground mb-2;
   }
-  
+
   .text-body {
-    @apply text-slate leading-relaxed;
+    @apply text-muted-foreground leading-relaxed;
   }
-  
+
   /* Layout Components */
   .section-container {
-    @apply max-w-7xl mx-auto px-6 py-16 md:py-24;
+    @apply max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 md:py-24;
   }
-  
+
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.55);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+
+  .dark .glass-panel {
+    background: hsl(var(--card));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border: 1px solid hsl(var(--border));
+  }
+
   .card-professional {
-    @apply bg-white rounded-xl p-6 transition-all duration-300 border;
-    border-color: hsl(var(--light-gray) / 0.5);
-    background: var(--gradient-card);
+    @apply glass-panel rounded-xl p-5 sm:p-6 transition-all duration-300;
+    box-shadow: var(--shadow-medium), inset 0 1px 0 0 rgba(255, 255, 255, 0.4);
+  }
+
+  .card-professional:hover {
+    box-shadow: var(--shadow-large), var(--shadow-accent-glow), inset 0 1px 0 0 rgba(255, 255, 255, 0.5);
+  }
+
+  .dark .card-professional {
     box-shadow: var(--shadow-medium);
   }
-  
-  .card-professional:hover {
+
+  .dark .card-professional:hover {
     box-shadow: var(--shadow-large);
   }
-  
+
   /* Button Variants */
   .btn-primary {
-    @apply px-8 py-4 rounded-lg font-semibold transition-all duration-300;
-    background-color: hsl(var(--charcoal));
-    color: hsl(var(--primary-foreground));
+    @apply px-6 sm:px-8 py-3 sm:py-4 rounded-lg font-semibold transition-all duration-300 text-white hover:opacity-90;
+    background: var(--gradient-accent);
+    box-shadow: var(--shadow-medium), var(--shadow-accent-glow);
+  }
+
+  .btn-primary:hover {
+    box-shadow: var(--shadow-large), var(--shadow-accent-glow);
+  }
+
+  .dark .btn-primary {
+    @apply bg-primary text-primary-foreground;
+    background: hsl(var(--primary));
     box-shadow: var(--shadow-medium);
   }
-  
-  .btn-primary:hover {
-    background-color: hsl(var(--primary-hover));
+
+  .dark .btn-primary:hover {
     box-shadow: var(--shadow-large);
   }
-  
+
   .btn-secondary {
-    @apply px-8 py-4 rounded-lg font-semibold border transition-all duration-300;
-    background-color: white;
-    color: hsl(var(--charcoal));
-    border-color: hsl(var(--light-gray));
-  }
-  
-  .btn-secondary:hover {
-    background-color: hsl(var(--secondary-hover));
+    @apply px-6 sm:px-8 py-3 sm:py-4 rounded-lg font-semibold border border-border bg-background text-foreground transition-all duration-300 hover:bg-secondary;
   }
   
   .btn-accent {
@@ -187,13 +237,5 @@
     background-color: hsl(var(--accent-hover));
     box-shadow: var(--shadow-large);
   }
-  
-  /* Utility Classes */
-  .text-charcoal { @apply text-[hsl(var(--charcoal))]; }
-  .text-slate { @apply text-[hsl(var(--slate))]; }
-  .bg-charcoal { @apply bg-[hsl(var(--charcoal))]; }
-  .bg-surface { @apply bg-[hsl(var(--surface))]; }
-  .bg-light-gray { @apply bg-[hsl(var(--light-gray))]; }
-  .border-light-gray { @apply border-[hsl(var(--light-gray))]; }
 }
 

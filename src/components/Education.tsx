@@ -21,17 +21,17 @@ const Education = () => {
   ];
 
   return (
-    <section id="education" className="bg-surface">
+    <section id="education" className="bg-surface/70 dark:bg-surface scroll-mt-20">
       <div className="section-container">
-        <div className="text-center mb-16">
+        <div className="text-center mb-12 sm:mb-16">
           <h2 className="text-section-title">Educational Background</h2>
-          <p className="text-body text-lg max-w-2xl mx-auto">
+          <p className="text-body text-base sm:text-lg max-w-2xl mx-auto">
             Strong academic foundation in computer science principles, software engineering, and information technology with consistently high performance.
           </p>
         </div>
 
         <div className="max-w-4xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid sm:grid-cols-2 gap-6 sm:gap-8">
             {educationData.map((edu, index) => (
               <div key={index} className="card-professional group hover:scale-105 transition-all duration-300">
                 <div className="flex items-center gap-3 mb-4">
@@ -48,17 +48,17 @@ const Education = () => {
 
                 <div className="space-y-3">
                   <div className="flex items-center gap-2">
-                    <BookOpen className="w-4 h-4 text-slate" />
-                    <span className="font-medium text-charcoal">{edu.institution}</span>
+                    <BookOpen className="w-4 h-4 text-muted-foreground" />
+                    <span className="font-medium text-foreground">{edu.institution}</span>
                   </div>
                   
                   <div className="flex items-center justify-between">
-                    <div className="text-slate text-sm">
+                    <div className="text-muted-foreground text-sm">
                       {edu.location} • {edu.duration}
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 pt-2 border-t border-light-gray/50">
+                  <div className="flex items-center gap-2 pt-2 border-t border-border">
                     <Award className="w-4 h-4 text-accent" />
                     <span className="font-semibold text-accent">CGPA: {edu.cgpa}</span>
                   </div>

@@ -48,6 +48,9 @@ export default {
           DEFAULT: "hsl(var(--muted))",
           foreground: "hsl(var(--muted-foreground))",
         },
+        surface: "hsl(var(--surface))",
+        charcoal: "hsl(var(--charcoal))",
+        slate: "hsl(var(--slate))",
         destructive: {
           DEFAULT: "hsl(var(--destructive))",
           foreground: "hsl(var(--destructive-foreground))",
