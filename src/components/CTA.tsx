@@ -73,7 +73,7 @@ const CTA = () => {
             <Button
               variant="outline"
               className="w-full sm:w-auto bg-white/10 border-white/20 text-white hover:bg-white/20 px-6 sm:px-8 py-3 sm:py-4 rounded-lg font-semibold inline-flex items-center justify-center gap-3 text-base sm:text-lg backdrop-blur-sm"
-              onClick={() => window.open('https://linkedin.com/in/goushik-ram-211310ga', '_blank')}
+              onClick={() => window.open('https://www.linkedin.com/in/goushik-ram-211310ga', '_blank')}
             >
               <Linkedin className="w-5 h-5" />
               View LinkedIn

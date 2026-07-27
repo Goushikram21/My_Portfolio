@@ -45,7 +45,7 @@ const Hero = () => {
               className="btn-secondary inline-flex items-center justify-center gap-2"
               onClick={() =>
                 window.open(
-                  "https://linkedin.com/in/goushik-ram-211310ga",
+                  "https://www.linkedin.com/in/goushik-ram-211310ga",
                   "_blank"
                 )
               }

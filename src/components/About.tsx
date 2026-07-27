@@ -57,12 +57,12 @@ const About = () => {
               <div className="min-w-0">
                 <div className="font-medium text-foreground">LinkedIn</div>
                 <a
-                  href="https://linkedin.com/in/goushik-ram-211310ga"
+                  href="https://www.linkedin.com/in/goushik-ram-211310ga"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-muted-foreground hover:text-accent transition-colors break-all"
                 >
-                  linkedin.com/in/goushik-ram-211310ga
+                  www.linkedin.com/in/goushik-ram-211310ga
                 </a>
               </div>
             </div>
